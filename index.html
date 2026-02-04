@@ -426,31 +426,32 @@
 
     <script>
      // ===========================================
-// AUTOMATIC UPDATES - NO DAILY EDITING NEEDED!
+// BULLETPROOF AUTOMATIC VERSION FOR WEBSITE
 // ===========================================
-const today = new Date(); // Current date when she opens
-const birthday = new Date('2026-02-17'); // Her birthday in 2026
-const startDate = new Date('2026-02-05'); // When countdown started in 2026
+const today = new Date(); // Gets visitor's current date
+const birthday = new Date(today.getFullYear(), 1, 17); // Feb 17 of current year
 
-// Calculate progress - FIXED
-const daysSinceStart = Math.floor((today - startDate) / (1000 * 3600 * 24));
+// Calculate which day should be unlocked (Feb 5 = Day 1)
+const startDate = new Date(today.getFullYear(), 1, 5); // Feb 5 of current year
+const timeDiff = today.getTime() - startDate.getTime();
+const daysSinceStart = Math.floor(timeDiff / (1000 * 3600 * 24));
+
 let currentDay = 0;
-if (daysSinceStart >= 0) {
-    currentDay = Math.min(daysSinceStart + 1, 12);
-} else {
-    currentDay = 0; // Before start date = no days unlocked
+if (daysSinceStart >= 0 && daysSinceStart < 12) {
+    currentDay = daysSinceStart + 1; // Day 1 on Feb 5, Day 2 on Feb 6, etc.
+} else if (daysSinceStart >= 12) {
+    currentDay = 12; // All days unlocked after Feb 16
 }
 
 // Days until birthday
-let daysUntilBirthday = Math.ceil((birthday - today) / (1000 * 3600 * 24));
+let daysUntilBirthday = Math.ceil((birthday.getTime() - today.getTime()) / (1000 * 3600 * 24));
 if (daysUntilBirthday < 0) daysUntilBirthday = 0;
+
 // Update countdown
 document.getElementById('days-left').textContent = daysUntilBirthday;
 
 // Is it birthday?
-const isBirthday = today.getDate() === birthday.getDate() && 
-                  today.getMonth() === birthday.getMonth() &&
-                  today.getFullYear() === birthday.getFullYear();
+const isBirthday = today.getDate() === 17 && today.getMonth() === 1;
         const dayData = [
             { day: 1, date: "Feb 5", title: "Why You're Amazing", message: "No long statements I know you will be busy just want to say you are a box full of infinite positive vibes", photo: "https://i.postimg.cc/vB5BSycK/IMG-1122.png" },
             { day: 2, date: "Feb 6", title: "Strength You Show", message: "You have the ability to conquer the World gaand faad do g success ke sath sbhi ki hehe", photo: "https://i.postimg.cc/Prw63F4p/IMG-1123.png" },
@@ -640,4 +641,5 @@ const isBirthday = today.getDate() === birthday.getDate() &&
         }
     </script>
 </body>
+
 </html>
